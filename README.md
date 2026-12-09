@@ -1,0 +1,48 @@
+# Shop API
+
+API REST di un piccolo negozio online di articoli per l'outdoor: catalogo, carrello con coupon, ordini e pagamento. È il progetto d'esempio del workshop «Claude Code nello sviluppo quotidiano».
+
+## Prima del workshop
+
+1. Installa Node.js 20 o successivo e Git.
+2. Clona il repository ed entra nella cartella.
+3. Esegui `npm install` e poi `npm test`: tutti i test devono passare.
+4. Apri la cartella nell'IDE, avvia Claude Code e controlla con `/status` di essere autenticato.
+
+## Avvio
+
+```bash
+npm install
+npm run dev
+```
+
+L'API risponde su http://localhost:3000. Per una prova veloce apri http://localhost:3000/products nel browser. I dati stanno in memoria: a ogni riavvio tornano allo stato iniziale.
+
+## Utenti di prova
+
+| Email             | Password    |
+| ----------------- | ----------- |
+| anna@example.com  | password123 |
+| marco@example.com | password123 |
+
+`POST /auth/login` restituisce un token. Le rotte protette lo vogliono nell'header `Authorization: Bearer <token>`.
+
+## Endpoint
+
+| Metodo | Percorso                 | Protetta |
+| ------ | ------------------------ | -------- |
+| GET    | `/health`                | no       |
+| GET    | `/products`              | no       |
+| GET    | `/products/:id`          | no       |
+| POST   | `/auth/login`            | no       |
+| POST   | `/auth/logout`           | sì       |
+| GET    | `/cart`                  | sì       |
+| POST   | `/cart/items`            | sì       |
+| DELETE | `/cart/items/:productId` | sì       |
+| POST   | `/cart/coupon`           | sì       |
+| GET    | `/orders`                | sì       |
+| POST   | `/orders`                | sì       |
+| GET    | `/orders/:id`            | sì       |
+| POST   | `/orders/:id/pay`        | sì       |
+
+`GET /products` accetta `page`, `limit` (massimo 50) e `category` (`outdoor`, `cucina`, `abbigliamento`).
