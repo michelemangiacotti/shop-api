@@ -7,7 +7,7 @@ API REST di un piccolo negozio online di articoli per l'outdoor: catalogo, carre
 1. Installa Node.js 20 o successivo e Git.
 2. Clona il repository ed entra nella cartella.
 3. Esegui `npm install` e poi `npm test`: tutti i test devono passare.
-4. Apri la cartella nell'IDE, avvia Claude Code e controlla con `/status` di essere autenticato.
+4. Installa o aggiorna l'estensione Claude Code nel tuo editor (VS Code o un editor derivato), apri la cartella e apri il pannello di Claude Code con Alt+Y (Cmd+Esc su Mac, Ctrl+Esc su Linux). Scrivi `/status` nel pannello e controlla di essere autenticato.
 
 ## Avvio
 
