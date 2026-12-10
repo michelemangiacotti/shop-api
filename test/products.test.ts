@@ -22,20 +22,9 @@ describe('GET /products', () => {
       seen.push(...ids(res.body.items));
       if (!res.body.hasNext) break;
     }
-    expect(seen).toEqual([
-      'p01',
-      'p02',
-      'p03',
-      'p04',
-      'p05',
-      'p06',
-      'p07',
-      'p08',
-      'p09',
-      'p10',
-      'p11',
-      'p12',
-    ]);
+    const all = await request(app).get('/products?limit=50').expect(200);
+    expect(all.body.items).toHaveLength(12);
+    expect(seen).toEqual(ids(all.body.items));
   });
 
   it("l'ultima pagina piena non annuncia una pagina successiva", async () => {

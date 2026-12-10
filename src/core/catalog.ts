@@ -24,10 +24,10 @@ function queryProducts(filter: { category?: Category; offset: number; limit: num
 }
 
 export function listProducts({ page, limit, category }: ListProductsQuery): ProductPage {
-  // Leggiamo un elemento in più del necessario per sapere se esiste una pagina successiva
-  const pageSize = limit + 1;
-  const offset = (page - 1) * pageSize;
-  const rows = queryProducts({ category, offset, limit: pageSize });
+  // Le pagine sono lunghe `limit`: la riga in più letta serve solo a sapere se esiste una
+  // pagina successiva e non deve spostare l'offset, altrimenti ogni pagina ne salta una.
+  const offset = (page - 1) * limit;
+  const rows = queryProducts({ category, offset, limit: limit + 1 });
   return {
     items: rows.slice(0, limit),
     page,
