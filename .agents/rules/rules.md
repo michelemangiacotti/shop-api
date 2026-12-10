@@ -24,8 +24,8 @@ Utenti di prova: `anna@example.com` / `marco@example.com`, password `password123
 
 Strati con dipendenze a senso unico: `api/` → `schemas/` + `core/` + `cart/` → `data/store`.
 
-- **`src/api/`**: router Express sottili. Validano l'input con gli schemi Zod (`schema.parse(...)` direttamente nell'handler: un input non valido lancia `ZodError`) e chiamano funzioni del dominio. Le rotte protette usano `requireAuth` (in `api/auth.ts`), che mette l'id utente in `res.locals.userId`; negli handler lo si legge con `currentUserId(res)`.
-- **Errori**: il dominio lancia solo `DomainError` tramite le factory `badRequest`/`unauthorized`/`notFound`/`conflict` di `src/core/errors.ts` e non conosce HTTP. La traduzione in status code e nel formato `{ error: { code, message, details? } }` avviene **solo** in `src/api/errors.ts` (`errorHandler`), che gestisce anche `ZodError` (→ 400 `VALIDATION_ERROR`) e il JSON malformato. Express 5 inoltra da solo all'error handler le eccezioni degli handler, anche async: niente try/catch nelle rotte.
+- **`src/api/`**: router Express sottili. Le convenzioni di rotte, autenticazione ed errori HTTP sono nella sezione «Regole per le rotte HTTP» più sotto.
+- **Errori**: il dominio lancia solo `DomainError` tramite le factory `badRequest`/`unauthorized`/`notFound`/`conflict` di `src/core/errors.ts` e non conosce HTTP. La traduzione in risposta avviene solo in `src/api/errors.ts`.
 - **`src/core/`**: logica di dominio (catalogo e magazzino, utenti e sessioni, ordini, mailer, password con scrypt). `src/cart/` contiene carrello, totali (`computeTotals`) e coupon (`discount.ts`).
 - **`src/data/store.ts`**: un oggetto `store` in memoria al posto del database, popolato da `seed.ts`. Le funzioni del dominio leggono e **mutano direttamente** `store`. A ogni avvio i dati ripartono dal seed.
 - **Mailer**: `sendMail` non invia nulla, accoda in `store.outbox` (stampa in console solo fuori dai test). Nei test le email si verificano leggendo `store.outbox`.
@@ -41,3 +41,13 @@ Strati con dipendenze a senso unico: `api/` → `schemas/` + `core/` + `cart/` �
 ## Test
 
 Test d'integrazione HTTP con supertest su `createApp()` (in `test/helpers.ts`: `app`, `loginAs`, `auth`, `placeOrder`). `test/setup.ts` chiama `resetStore()` prima di ogni test, quindi ogni caso parte dai dati del seed e può contare su id e stock noti (es. `p12` ha stock 0). ESLint vieta `any` e consente in console solo `info`, `warn` ed `error`.
+
+## Regole per le rotte HTTP (src/api, src/schemas, src/app.ts)
+
+- **Router sottili**: un handler valida l'input, chiama una funzione del dominio e restituisce il risultato. Niente logica di business nelle rotte: va in `src/core/` o `src/cart/`.
+- **Validazione**: input del body e della query con uno schema Zod in `src/schemas/`, letto con `schema.parse(req.body)` o `schema.parse(req.query)` direttamente nell'handler. Per i numeri in query usare `z.coerce`. Un input non valido lancia `ZodError`, che diventa 400 `VALIDATION_ERROR`.
+- **Autenticazione**: le rotte protette usano il middleware `requireAuth` (`src/api/auth.ts`), con `router.use(requireAuth)` se tutto il router è protetto. Negli handler l'utente si legge con `currentUserId(res)`, mai da `req.body`.
+- **Errori**: niente `try/catch` e niente `res.status(4xx)` scritti a mano. Il dominio lancia `DomainError` e Express 5 inoltra da solo all'`errorHandler` anche le eccezioni async. Un nuovo codice d'errore va aggiunto sia a `DomainErrorCode` (`src/core/errors.ts`) sia a `STATUS_BY_CODE` (`src/api/errors.ts`).
+- **Formato delle risposte d'errore**: `{ error: { code, message, details? } }`, con `message` in italiano.
+- **Status di successo**: 201 per le creazioni (`POST /auth/login`, `POST /orders`), 204 senza corpo per `POST /auth/logout`, 200 altrimenti.
+- **Nuova rotta**: montarla in `src/app.ts` prima di `unknownRoute` ed `errorHandler`, aggiungerla alla tabella degli endpoint del `README.md` e coprirla con un test in `test/`.

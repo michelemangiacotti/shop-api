@@ -1,0 +1,89 @@
+/* =========================================================================
+   mm-credit — firma discreta "sito realizzato da" Michele Mangiacotti
+   Componente autonomo e riutilizzabile su ogni sito: copia questo file,
+   collegalo (o importalo) e incolla l'HTML qui sotto in fondo al footer.
+
+   <div class="mm-credit">
+     <p class="mm-credit__by">
+       <span class="mm-credit__label">Design e sviluppo web</span>
+       <a class="mm-credit__name" href="https://michelemangiacotti.com/?utm_source=NOMESITO&utm_medium=referral&utm_campaign=site-credit" target="_blank" rel="noopener noreferrer">Michele Mangiacotti</a>
+     </p>
+     <div class="mm-credit__actions">
+       <a class="mm-credit__cta" href="https://michelemangiacotti.com/contatti?utm_source=NOMESITO&utm_medium=referral&utm_campaign=site-credit" target="_blank" rel="noopener noreferrer"><span>Vuoi un sito come questo? Parliamone</span> <span class="mm-credit__arrow" aria-hidden="true">→</span></a>
+       <a class="mm-credit__link" href="mailto:mangiacotti.fi@gmail.com">
+         <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+         <span>mangiacotti.fi@gmail.com</span>
+       </a>
+     </div>
+   </div>
+
+   Personalizzazione per sito (nel CSS del sito, non qui):
+     .site-footer .mm-credit { --mm-accent: <colore accento>; --mm-on-accent: <testo sul pulsante pieno>; }
+   - Sostituire NOMESITO nei link (es. nami-rituals).
+   - Testi ES: "Diseño y desarrollo web" · "¿Quieres una web como esta? Hablemos".
+   - Testi EN: "Web design & development" · "Want a website like this? Let's talk".
+   ========================================================================= */
+
+.mm-credit {
+  --mm-accent: currentColor;
+  --mm-on-accent: #fff;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 64rem;
+  margin: 1.5rem auto 0;
+  padding: 1rem 0 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 11%, transparent);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem 1.4rem;
+  font-size: .76rem;
+  line-height: 1.35;
+  text-align: left;
+  opacity: .78;
+  transition: opacity .2s ease;
+}
+.mm-credit:hover,
+.mm-credit:focus-within { opacity: .96; }
+.mm-credit :where(a) { color: inherit; text-decoration: none; }
+.mm-credit :where(a):focus-visible { outline: 1.5px solid var(--mm-accent); outline-offset: 3px; border-radius: 5px; }
+
+.mm-credit__by { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .55rem; }
+.mm-credit__label { font-size: .62rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; opacity: .62; }
+.mm-credit__name { font-size: .84rem; font-weight: 600; color: var(--mm-accent); }
+.mm-credit__name:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+.mm-credit__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+
+.mm-credit__cta {
+  display: inline-flex; align-items: center; gap: .4em;
+  padding: .36em .85em;
+  border: 1px solid color-mix(in srgb, var(--mm-accent) 48%, transparent);
+  border-radius: 999px;
+  color: var(--mm-accent);
+  font-size: .74rem;
+  font-weight: 500;
+  transition: background-color .22s, color .22s, border-color .22s;
+}
+.mm-credit .mm-credit__cta:hover,
+.mm-credit .mm-credit__cta:focus-visible {
+  background: var(--mm-accent);
+  border-color: var(--mm-accent);
+  color: var(--mm-on-accent);
+}
+.mm-credit__arrow { display: inline-block; transition: transform .22s; }
+.mm-credit__cta:hover .mm-credit__arrow { transform: translateX(3px); }
+
+.mm-credit__link { display: inline-flex; align-items: center; gap: .38em; font-size: .74rem; font-weight: 400; opacity: .72; transition: opacity .2s, color .2s; }
+.mm-credit__link:hover { opacity: 1; color: var(--mm-accent); }
+
+@media (max-width: 42rem) {
+  .mm-credit { flex-direction: column; justify-content: center; text-align: center; gap: .55rem; }
+  .mm-credit__by { justify-content: center; }
+  .mm-credit__actions { justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mm-credit, .mm-credit__cta, .mm-credit__arrow, .mm-credit__link { transition: none; }
+}

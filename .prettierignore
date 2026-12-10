@@ -2,3 +2,5 @@ node_modules
 coverage
 dist
 package-lock.json
+# Copia del componente della firma: resta identica al file master
+web/public/assets/css/mm-credit.css

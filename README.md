@@ -18,6 +18,17 @@ npm run dev
 
 L'API risponde su http://localhost:3000. Per una prova veloce apri http://localhost:3000/products nel browser. I dati stanno in memoria: a ogni riavvio tornano allo stato iniziale.
 
+## Front-end
+
+Il negozio ha un front-end in `web/` (Vite + TypeScript, senza framework): catalogo con filtro per categoria, scheda prodotto, accesso, carrello con codici sconto, conferma e pagamento degli ordini, storico ordini.
+
+```bash
+npm run dev        # in un terminale: l'API su :3000
+npm run dev:web    # in un altro: il front-end su http://localhost:5173
+```
+
+In sviluppo Vite inoltra all'API le rotte `/auth`, `/products`, `/cart`, `/orders` e `/health`; se l'API gira su un'altra porta, indicala con `API_PORT`. `npm run build:web` produce la versione statica in `web/dist/`, che `npm run preview:web` serve con lo stesso inoltro. Il front-end riusa dal back-end `formatEuro`, `CATEGORIES` e i tipi delle risposte, così importi e categorie restano allineati.
+
 ## Utenti di prova
 
 | Email             | Password    |
